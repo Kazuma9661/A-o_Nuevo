@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Año Nuevo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tarjeta animada de 'Feliz Año Nuevo' con copas, fuegos artificiales y detalles románticos." />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    /* Azul noche sólido + degradado para profundidad */
+    html { background-color: #0d1a2f; }
+    body{
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+
+      background-color: #0d1a2f;
+      background-image:
+        radial-gradient(50vw 35vh at 20% 30%, #1b2a44 0%, rgba(27,42,68,0) 40%),
+        radial-gradient(45vw 30vh at 80% 70%, #17253d 0%, rgba(23,37,61,0) 45%),
+        linear-gradient(180deg, #0d1a2f 0%, #0a1526 100%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* ===== CANVAS (fuegos artificiales) ===== */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+      background: transparent;
+    }
+
+    /* ===== CONTENEDOR PRINCIPAL ===== */
+    .backg{
+      width: min(92vw, 560px);
+      min-height: 60vh;
+      padding: clamp(12px, 3vw, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 2.5vw, 16px);
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    /* ===== TITULAR: Opción 5 (brillo) + Opción 1 (tipografía manuscrita) ===== */
+    .headline {
+      margin: 0;
+      line-height: 1.1;
+      font-family: 'Dancing Script', 'Great Vibes', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 7.5vw, 4rem);
+      /* Efecto brillo con gradiente animado */
+      background: linear-gradient(90deg, #ffd166 0%, #ffffff 50%, #ffd166 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;   /* Safari/Chrome */
+      background-clip: text;           /* Otros */
+      color: transparent;              /* relleno transparente para ver el gradiente */
+      animation: shine 3s linear infinite;
+      text-shadow: 0 2px 10px rgba(255, 209, 102, 0.25);
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    /* ===== COPAS ===== */
+    .contentglass{
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-end;
+      width: 100%;
+      min-height: clamp(140px, 30vh, 220px);
+      gap: clamp(10px, 5vw, 32px);
+    }
+    .glass1, .glass2{
+      position: relative;
+      bottom: clamp(12px, 3vh, 28px);
+      height: clamp(60px, 12vh, 90px);
+      width: clamp(28px, 6.5vw, 40px);
+      background-color: rgba(255,255,255,0.5);
+      border-radius: 0 0 9px 9px;
+      will-change: transform;
+    }
+    .glass1{
+      left: calc(-1 * clamp(8px, 2vw, 20px));/* ✅ corregido clamp negativo */
+      animation: cheers 2.2s infinite ease-in-out;
+    }
+    .glass2{
+      left: clamp(8px, 2vw, 20px);
+      animation: cheers-left 2.2s infinite ease-in-out;
+    }
+    @keyframes cheers{ 50% { transform: rotate(18deg) translate(26px); } }
+    @keyframes cheers-left{ 50% { transform: rotate(-18deg) translate(-26px); } }
+
+    .b1{
+       background-color: rgba(255,255,255,0.5);
+  height: 30%;              /* ⬅ tallo mucho más largo */
+  width: clamp(5px, 1vw, 7px);
+  position: absolute;
+  bottom: -30%;             /* ⬅ baja la base */
+  left: 50%;
+  transform: translateX(-50%);
+    }
+    .b2{
+      height: clamp(7px, 1.8vh, 9px);   /* ⬅ base un poco más sólida */
+  width: 90%;                     /* ⬅ más ancha que el vaso */
+  background-color: rgba(255,255,255,0.5);
+  position: absolute;
+  bottom: -42%;                    /* ⬅ baja junto al tallo */
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 10px 10px; /* ⬅ forma más realista */
+box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .champagne{
+      background-color: #f0ff00;
+      height: 65%;
+      width: 74%;
+      position: absolute;
+      bottom: clamp(6px, 1.5vh, 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 0 0 6px 6px;
+      z-index: -1;
+    }
+
+    /* ===== AÑO ===== */
+    .year{
+      color: #ffffff;
+      font-family: 'Great Vibes', 'Dancing Script', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 6.5vw, 3.2rem);
+      margin: 0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    /* ===== MENSAJE ROMÁNTICO: Opción 4 (typing) + Opción 1 (color cálido) ===== */
+    .love-note{
+      font-family: 'Great Vibes', 'Dancing Script', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      font-weight: 400;
+      color: #ffc9da; /* rosa cálido */
+      font-size: clamp(1.1rem, 4.2vw, 1.5rem);
+      margin: 0.5rem 0 0;
+      opacity: 0.98;
+
+      /* efecto escritura */
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid #ffd166; /* cursor */
+      width: 0;
+      animation: typing var(--duration, 5s) steps(var(--chars, 60)) forwards,
+                 blink .8s step-end infinite;
+    }
+    @keyframes typing {
+      to { width: calc(var(--chars, 60) * 1ch); }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Accesibilidad: reduce animaciones si el usuario lo prefiere */
+    @media (prefers-reduced-motion: reduce) {
+      .glass1, .glass2 { animation: none !important; }
+      .headline { animation: none !important; }
+      .love-note { animation: none !important; border-right: none; width: auto; }
+    }
+
+/* ===== BOTÓN ===== */
+.open-message{
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-family: system-ui, sans-serif;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.open-message:hover{
+  background: rgba(255,255,255,0.25);
+}
+
+/* ===== MODAL ===== */
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-content{
+  background: rgba(20,30,55,0.65);
+  padding: 1.5rem;
+  border-radius: 16px;
+  max-width: min(90vw, 420px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+/* cerrar */
+.close{
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* reinicia animación al abrir */
+.modal-note{
+  width: 0;
+}
+
+/* Mensaje del modal SIN typing */
+.no-typing{
+  width: auto;
+  white-space: normal;
+  border-right: none;
+  animation: none !important;
+}
+
+.emojis{
+  font-size: 0.9em;      /* tamaño armonioso */
+  margin-left: 0.25em;  /* pequeño espacio */
+  color: #ffffff;       /* color normal, sin gradiente */
+  text-shadow: none;    /* sin brillo */
+  background: none;
+}
+  </style>
+</head>
+<body>
+  <!-- Canvas de fuegos artificiales como fondo (decorativo) -->
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <!-- Contenido principal -->
+  <main class="backg" role="main">
+    <!-- Titular en una sola línea (Opción 5 + Opción 1) -->
+
+<h1 class="headline" aria-label="¡Feliz Año Nuevo!">
+<span class="emojis">🎉</span>
+  ¡Feliz Año Nuevo Evelyn!
+  <span class="emojis">🥰🤗</span>
+</h1>
+    
+
+    <!-- Copas animadas (decorativas) -->
+    <div class="contentglass" aria-hidden="true">
+      <div class="glass1">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="champagne"></div>
+      </div>
+      <div class="glass2">
+        <div class="b1"></div>
+        <div class="b2"></div>
+        <div class="champagne"></div>
+      </div>
+    </div>
+
+    <!-- Año 2026 -->
+    <p class="year" aria-label="Año 2026">2026</p>
+<button class="open-message">Descubre el mensaje</button>
+
+<div class="modal" id="messageModal" aria-hidden="true">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+
+    <p class="love-note modal-note no-typing">
+      Doñita, un año más comienza y me alegra saber que puedo contarlo contigo.
+      Gracias por cada momento compartido.
+      Que este nuevo año venga lleno de cosas lindas para ti.
+      Te quiero mucho🤗🥰💖💐
+    </p>
+  </div>
+</div>
+
+    
+  </main>
+
+  <script>
+
+const btn = document.querySelector('.open-message');
+  const modal = document.getElementById('messageModal');
+  const close = modal.querySelector('.close');
+  const note = modal.querySelector('.modal-note');
+
+  btn.addEventListener('click', () => {
+    modal.style.display = 'flex';
+
+    // Reiniciar animación typing
+    note.style.animation = 'none';
+    note.offsetHeight; // reflow
+    note.style.animation = '';
+  });
+
+  close.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+    // ===== Fuegos artificiales en canvas (responsivo) =====
+    (function() {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      let w, h, scale, raf;
+
+      function setSize() {
+        scale = window.devicePixelRatio || 1;
+        canvas.style.width = '100vw';
+        canvas.style.height = '100vh';
+        w = document.documentElement.clientWidth;
+        h = document.documentElement.clientHeight;
+        canvas.width = Math.floor(w * scale);
+        canvas.height = Math.floor(h * scale);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(scale, scale);
+      }
+
+      window.addEventListener('resize', setSize, { passive: true });
+      setSize();
+
+      const GRAVITY = 0.06;
+      const FRICTION = 0.985;
+      const MAX_BURSTS = 6;     // Máximo de explosiones simultáneas
+      const BASE_HUES = [0, 35, 210, 280]; // Rojos, dorados, azules, violetas
+
+      class Particle {
+        constructor(x, y, vx, vy, color, life) {
+          this.x = x; this.y = y;
+          this.vx = vx; this.vy = vy;
+          this.color = color;
+          this.life = life;
+          this.age = 0;
+          this.size = 2 + Math.random() * 2.5;
+        }
+        update() {
+          this.age++;
+          this.vx *= FRICTION;
+          this.vy *= FRICTION;
+          this.vy += GRAVITY;
+          this.x += this.vx;
+          this.y += this.vy;
+          return this.age < this.life;
+        }
+        draw() {
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const bursts = [];
+
+function spawnFirework(x, y) {
+  const px = (typeof x === 'number') ? x : Math.random() * w;
+  const py = (typeof y === 'number') ? y : h * (0.3 + Math.random() * 0.4);
+
+  const particles = [];
+
+  // ❤️🔥 70% corazones
+  const isHeart = Math.random() < 0.7;
+
+  const count = isHeart ? 160 : 100;
+
+  // Colores
+  const hueBase = isHeart
+    ? 330 + Math.random() * 25   // rosas / rojos
+    : BASE_HUES[Math.floor(Math.random() * BASE_HUES.length)];
+
+  // 💖 Tamaño del corazón (pequeño, medio, grande)
+  let heartScale;
+  const r = Math.random();
+  if (r < 0.33) heartScale = 0.45;      // pequeño 💕
+  else if (r < 0.66) heartScale = 0.7;  // mediano ❤️
+  else heartScale = 1.0;                // grande 💖
+
+  for (let i = 0; i < count; i++) {
+    let vx, vy;
+
+    if (isHeart) {
+      // ❤️ Explosión en forma de corazón
+      const t = (i / count) * Math.PI * 2;
+
+      const xHeart = 16 * Math.pow(Math.sin(t), 3);
+      const yHeart =
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t);
+
+      // Variación orgánica
+      const jitter = 0.85 + Math.random() * 0.3;
+
+      vx = xHeart * heartScale * jitter * 0.14;
+      vy = -yHeart * heartScale * jitter * 0.14;
+
+    } else {
+      // 🎆 Explosión circular normal
+      const angle = (i / count) * Math.PI * 2;
+      const speed = 2 + Math.random() * 4.5;
+
+      vx = Math.cos(angle) * speed;
+      vy = Math.sin(angle) * speed;
+    }
+
+    const lightness = 55 + Math.random() * 25;
+    const color = `hsla(${hueBase}, 100%, ${lightness}%, 0.95)`;
+    const life = isHeart
+      ? 80 + Math.floor(Math.random() * 30) // duran más
+      : 60 + Math.floor(Math.random() * 40);
+
+    particles.push(
+      new Particle(px, py, vx, vy, color, life)
+    );
+  }
+
+  bursts.push(particles);
+}
+
+let finaleMode = false;
+let finaleTimer = null;
+
+function spawnHeartRain() {
+  const x = Math.random() * w;
+  const y = -20;
+
+  const particles = [];
+  const count = 24 + Math.floor(Math.random() * 12);
+
+  // Tamaños variados
+  const r = Math.random();
+  const heartScale = r < 0.4 ? 0.4 : r < 0.75 ? 0.7 : 1.0;
+
+  for (let i = 0; i < count; i++) {
+    const t = (i / count) * Math.PI * 2;
+
+    const xHeart = 16 * Math.pow(Math.sin(t), 3);
+    const yHeart =
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t);
+
+    const vx = xHeart * heartScale * 0.06;
+    const vy = -yHeart * heartScale * 0.06 + 1.2; // caída suave
+
+    const hue = 330 + Math.random() * 25;
+    const lightness = 60 + Math.random() * 20;
+    const color = `hsla(${hue}, 100%, ${lightness}%, 0.9)`;
+
+    const life = 140 + Math.floor(Math.random() * 40);
+
+    particles.push(
+      new Particle(x, y, vx, vy, color, life)
+    );
+  }
+
+  bursts.push(particles);
+}
+
+
+
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Dibujo de partículas
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const particles = bursts[i];
+          let alive = 0;
+          for (let j = particles.length - 1; j >= 0; j--) {
+            const p = particles[j];
+            if (p.update()) {
+              p.draw();
+              alive++;
+            } else {
+              particles.splice(j, 1);
+            }
+          }
+          if (!alive) bursts.splice(i, 1);
+        }
+
+        // Spawns automáticos con probabilidad controlada
+        if (bursts.length < MAX_BURSTS && Math.random() < 0.04) {
+          spawnFirework();
+        }
+
+        raf = requestAnimationFrame(loop);
+      }
+
+      // Respeto a usuarios con reduce motion
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function startIfAllowed() {
+        if (!mq.matches) {
+          loop();
+          canvas.style.pointerEvents = 'auto'; // permitir clic para disparar
+        } else {
+          if (raf) cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, w, h);
+          canvas.style.pointerEvents = 'none';
+        }
+      }
+      if (typeof mq.addEventListener === 'function') {
+        mq.addEventListener('change', startIfAllowed);
+      } else if (typeof mq.addListener === 'function') {
+        mq.addListener(startIfAllowed);
+      }
+      startIfAllowed();
+
+      // Disparar explosión donde el usuario haga clic/tap
+      canvas.addEventListener('click', function(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        spawnFirework(x, y);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
